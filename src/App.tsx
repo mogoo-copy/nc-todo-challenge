@@ -56,7 +56,7 @@ table {
 }
 body {
   font-weight: 300;
-  font-family: "Open Sans", serif;
+  font-family: 'Jua', sans-serif;
 }
 a {
   text-decoration:none;

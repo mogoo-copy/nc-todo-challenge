@@ -4,9 +4,9 @@ import type { IBoardState } from "./types";
 
 const dummyBoardData: IBoardState = {
   todo: { title: "To do", color: "#FFD700", item: [{ id: "1", content: "how" }] },
-  doing: { title: "To do", color: "#87CEFA", item: [{ id: "2", content: "are" }] },
+  doing: { title: "Doing", color: "#87CEFA", item: [{ id: "2", content: "are" }] },
   done: {
-    title: "To do",
+    title: "Done",
     color: "#90EE90",
     item: [
       { id: "3", content: "you" },

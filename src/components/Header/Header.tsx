@@ -1,5 +1,11 @@
+import { Container, Title } from "./style";
+
 function Header() {
-  return <></>;
+  return (
+    <Container>
+      <Title>MyTasks</Title>
+    </Container>
+  );
 }
 
 export default Header;

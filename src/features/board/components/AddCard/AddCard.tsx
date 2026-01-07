@@ -1,6 +1,7 @@
 import { useForm } from "react-hook-form";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faPlus } from "@fortawesome/free-solid-svg-icons";
+import { v4 as uuidv4 } from "uuid";
 
 import {
   AddCardForm,
@@ -10,6 +11,9 @@ import {
   Container,
   ErrorMessage,
 } from "./style";
+import { useAppDispatch, useAppSelector } from "../../../../store/hooks";
+import { addCard, selectDropdownItems } from "../../boardSlice";
+import type { IAddCardForm } from "../../types";
 
 function AddCard() {
   const {
@@ -18,9 +22,17 @@ function AddCard() {
     setValue,
     setFocus,
     formState: { errors },
-  } = useForm<{ toDo: string }>();
+  } = useForm<IAddCardForm>({
+    defaultValues: {
+      columnId: "todo",
+      toDo: "",
+    },
+  });
+  const dropDownItems = useAppSelector(selectDropdownItems);
+  const dispatch = useAppDispatch();
 
-  const handleSubmitAddCardForm = (data: { toDo: string }) => {
+  const handleSubmitAddCardForm = (data: IAddCardForm) => {
+    dispatch(addCard({ id: uuidv4(), content: data.toDo, column: data.columnId }));
     setValue("toDo", "");
     setFocus("toDo");
   };
@@ -28,13 +40,14 @@ function AddCard() {
   return (
     <Container>
       <AddCardForm onSubmit={handleSubmit(handleSubmitAddCardForm)}>
-        <AddCardFormSelect defaultValue={"todo"}>
-          <option value="todo">To Do</option>
-          <option value="doing">Doing</option>
-          <option value="done">Done</option>
+        <AddCardFormSelect {...register("columnId")}>
+          {dropDownItems.map((item) => (
+            <option value={item[0]} key={item[0]}>
+              {item[1]}
+            </option>
+          ))}
         </AddCardFormSelect>
 
-        {errors.toDo && <ErrorMessage>{errors.toDo.message}</ErrorMessage>}
         <AddCardFormBtn type="submit">
           <FontAwesomeIcon icon={faPlus} />
         </AddCardFormBtn>
@@ -42,6 +55,7 @@ function AddCard() {
           {...register("toDo", { required: "To do is required" })}
           placeholder="Add a new to do..."
         />
+        {errors.toDo && <ErrorMessage>{errors.toDo.message}</ErrorMessage>}
       </AddCardForm>
     </Container>
   );

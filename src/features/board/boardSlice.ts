@@ -1,6 +1,7 @@
-import { createSlice } from "@reduxjs/toolkit";
+import { createSelector, createSlice, type PayloadAction } from "@reduxjs/toolkit";
 
-import type { IBoardState } from "./types";
+import type { IAddCardPayload, IBoardState } from "./types";
+import type { RootState } from "../../store";
 
 const dummyBoardData: IBoardState = {
   todo: { title: "To do", color: "#FFD700", item: [{ id: "1", content: "how" }] },
@@ -20,9 +21,20 @@ const initialState: IBoardState = dummyBoardData;
 const boardSlice = createSlice({
   name: "board",
   initialState,
-  reducers: {},
+  reducers: {
+    addCard: (state, action: PayloadAction<IAddCardPayload>) => {
+      const { id, content, column } = action.payload;
+      state[column].item.push({ id, content });
+    },
+  },
 });
 
-export const {} = boardSlice.actions;
+const selectBoardState = (state: RootState) => state.board;
+
+export const selectDropdownItems = createSelector(selectBoardState, (state) =>
+  Object.keys(state).map((board) => [board, state[board].title])
+);
+
+export const { addCard } = boardSlice.actions;
 
 export default boardSlice.reducer;

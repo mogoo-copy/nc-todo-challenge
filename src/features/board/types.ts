@@ -12,3 +12,14 @@ export interface IColumn {
 export interface IBoardState {
   [key: string]: IColumn;
 }
+
+export interface IAddCardPayload {
+  id: string;
+  content: string;
+  column: string;
+}
+
+export interface IAddCardForm {
+  toDo: string;
+  columnId: string;
+}

@@ -62,10 +62,6 @@ a {
   text-decoration:none;
   color:inherit;
 }
-::-webkit-scrollbar{
-  display: none;
-}
-
 `;
 
 function App() {

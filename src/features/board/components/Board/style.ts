@@ -16,13 +16,10 @@ export const WrapperColumns = styled.div`
   flex: 1;
   width: 100%;
   margin-top: 30px;
-
   display: flex;
   gap: 20px;
-  padding: 20px;
-
+  padding: 20px 0;
   overflow-x: auto;
-  white-space: nowrap;
 
   &::-webkit-scrollbar {
     height: 8px;
@@ -34,4 +31,17 @@ export const WrapperColumns = styled.div`
   &::-webkit-scrollbar-track {
     background: #f1f1f1; /* 스크롤바 뒷배경 */
   }
+`;
+
+export const AddColumnBtn = styled.button`
+  padding: 0 10px;
+  width: 300px;
+  height: 50px;
+  border-radius: 25px;
+  border: none;
+  outline: none;
+  flex-shrink: 0;
+  font-size: 20px;
+  color: darkgray;
+  cursor: pointer;
 `;

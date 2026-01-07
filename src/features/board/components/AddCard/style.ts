@@ -24,6 +24,7 @@ export const AddCardFormSelect = styled.select`
   outline: none;
   font-weight: 600;
   font-size: 15px;
+  cursor: pointer;
 `;
 
 export const AddCardFormInput = styled.input`
@@ -57,4 +58,5 @@ export const AddCardFormBtn = styled.button`
   justify-content: center;
   align-items: center;
   color: gray;
+  cursor: pointer;
 `;

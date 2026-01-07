@@ -1,7 +1,13 @@
 import type { IColumn } from "../../types";
+import { ColumnTitle, Container, WrapperCards } from "./style";
 
-function Column({ board }: { board: IColumn }) {
-  return <div style={{ backgroundColor: "wheat" }}>{board.title}</div>;
+function Column({ column }: { column: IColumn }) {
+  return (
+    <Container>
+      <ColumnTitle>{column.title}</ColumnTitle>
+      <WrapperCards></WrapperCards>
+    </Container>
+  );
 }
 
 export default Column;

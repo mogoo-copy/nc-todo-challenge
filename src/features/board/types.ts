@@ -23,3 +23,8 @@ export interface IAddCardForm {
   toDo: string;
   columnId: string;
 }
+
+export interface IAddColumnPayload {
+  column: string;
+  color: string;
+}

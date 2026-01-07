@@ -14,11 +14,13 @@ import {
   Overlay,
   SubmitBtn,
 } from "./style";
+import { useAppDispatch } from "../../../../store/hooks";
+import { addColumn } from "../../boardSlice";
 
 function AddColumnModal({ onClose }: { onClose: () => void }) {
   const {
     register,
-    setValue: setColumnName,
+    setValue,
     handleSubmit,
     setFocus,
     formState: { errors },
@@ -26,10 +28,13 @@ function AddColumnModal({ onClose }: { onClose: () => void }) {
     columnName: string;
     color: string;
   }>();
+  const dispatch = useAppDispatch();
 
   const handleSubmitAddColumnForm = (data: { columnName: string; color: string }) => {
-    setColumnName("columnName", "");
+    dispatch(addColumn({ column: data.columnName, color: "#adb5bd" }));
+    setValue("columnName", "");
     setFocus("columnName");
+    onClose();
   };
 
   return (

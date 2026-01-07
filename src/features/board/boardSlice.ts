@@ -2,21 +2,9 @@ import { createSelector, createSlice, type PayloadAction } from "@reduxjs/toolki
 
 import type { IAddCardPayload, IAddColumnPayload, IBoardState } from "./types";
 import type { RootState } from "../../store";
+import { loadFromLocalStorage } from "../../utils/storage";
 
-const dummyBoardData: IBoardState = {
-  todo: { title: "To do", color: "#FFD700", item: [{ id: "1", content: "how" }] },
-  doing: { title: "Doing", color: "#87CEFA", item: [{ id: "2", content: "are" }] },
-  done: {
-    title: "Done",
-    color: "#90EE90",
-    item: [
-      { id: "3", content: "you" },
-      { id: "4", content: "doing" },
-    ],
-  },
-};
-
-const initialState: IBoardState = dummyBoardData;
+const initialState: IBoardState = loadFromLocalStorage();
 
 const boardSlice = createSlice({
   name: "board",

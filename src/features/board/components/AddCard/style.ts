@@ -1,17 +1,17 @@
 import styled from "styled-components";
 
 export const Container = styled.div`
-  background-color: white;
+  background-color: ${(props) => props.theme.colors.cardBackground};
   height: 60px;
   width: 100%;
   padding: 10px;
   border-radius: 30px;
+  box-shadow: ${(props) => props.theme.shadow.default};
 `;
 
 export const AddCardForm = styled.form`
   height: 100%;
   border-radius: 10px;
-  background-color: white;
   position: relative;
 `;
 
@@ -24,6 +24,7 @@ export const AddCardFormSelect = styled.select`
   outline: none;
   font-weight: 600;
   font-size: 15px;
+  border: 1px ${(props) => props.theme.colors.border} solid;
   cursor: pointer;
 `;
 
@@ -49,7 +50,8 @@ export const AddCardFormBtn = styled.button`
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  border: 1px solid lightgray;
+  border: 1px solid ${(props) => props.theme.colors.border};
+  background-color: ${(props) => props.theme.colors.headerBackground};
   position: absolute;
   right: 0;
   top: 50%;
@@ -57,6 +59,11 @@ export const AddCardFormBtn = styled.button`
   display: flex;
   justify-content: center;
   align-items: center;
-  color: gray;
+  color: ${(props) => props.theme.colors.text.secondary};
+  box-shadow: ${(props) => props.theme.shadow.default};
+
+  &:hover {
+    box-shadow: ${(props) => props.theme.shadow.hover};
+  }
   cursor: pointer;
 `;

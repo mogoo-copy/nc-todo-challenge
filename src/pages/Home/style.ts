@@ -5,6 +5,6 @@ export const Container = styled.div`
   height: 100vh;
   display: flex;
   flex-direction: column;
-  background-color: black;
+  background-color: ${(props) => props.theme.colors.background};
   padding: 50px;
 `;

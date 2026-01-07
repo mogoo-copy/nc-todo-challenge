@@ -1,7 +1,7 @@
 import styled from "styled-components";
 
 export const Container = styled.div`
-  background-color: gray;
+  background-color: ${(props) => props.theme.colors.boardBackground};
   width: 100%;
   height: 100%;
   border-radius: 0 0 15px 15px;
@@ -9,10 +9,10 @@ export const Container = styled.div`
   flex-direction: column;
   align-items: center;
   padding: 50px;
+  box-shadow: ${(props) => props.theme.shadow.default};
 `;
 
 export const WrapperColumns = styled.div`
-  background-color: white;
   flex: 1;
   width: 100%;
   margin-top: 30px;
@@ -42,6 +42,11 @@ export const AddColumnBtn = styled.button`
   outline: none;
   flex-shrink: 0;
   font-size: 20px;
-  color: darkgray;
+  background-color: ${(props) => props.theme.colors.headerBackground};
+  color: ${(props) => props.theme.colors.text.secondary};
+  box-shadow: ${(props) => props.theme.shadow.default};
+  &:hover {
+    box-shadow: ${(props) => props.theme.shadow.hover};
+  }
   cursor: pointer;
 `;

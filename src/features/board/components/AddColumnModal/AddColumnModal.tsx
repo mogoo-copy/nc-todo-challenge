@@ -31,7 +31,7 @@ function AddColumnModal({ onClose }: { onClose: () => void }) {
   const dispatch = useAppDispatch();
 
   const handleSubmitAddColumnForm = (data: { columnName: string; color: string }) => {
-    dispatch(addColumn({ column: data.columnName, color: "#adb5bd" }));
+    dispatch(addColumn({ column: data.columnName, color: "#9453C7" }));
     setValue("columnName", "");
     setFocus("columnName");
     onClose();

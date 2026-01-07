@@ -17,11 +17,11 @@ export const loadFromLocalStorage = (): IBoardState => {
       return JSON.parse(data) as IBoardState;
     } else {
       const initialState: IBoardState = {
-        todo: { title: "To do", color: "#FFD700", item: [] },
-        doing: { title: "Doing", color: "#87CEFA", item: [] },
+        todo: { title: "To do", color: "#8E96A1", item: [] },
+        doing: { title: "Doing", color: "#4192ED", item: [] },
         done: {
           title: "Done",
-          color: "#90EE90",
+          color: "#48B36B",
           item: [],
         },
       };
@@ -32,11 +32,11 @@ export const loadFromLocalStorage = (): IBoardState => {
     console.warn("LocalStorage: Access has been blocked. Start with default values.");
   }
   return {
-    todo: { title: "To do", color: "#FFD700", item: [] },
-    doing: { title: "Doing", color: "#87CEFA", item: [] },
+    todo: { title: "To do", color: "#8E96A1", item: [] },
+    doing: { title: "Doing", color: "#4192ED", item: [] },
     done: {
       title: "Done",
-      color: "#90EE90",
+      color: "#48B36B",
       item: [],
     },
   };

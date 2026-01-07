@@ -6,13 +6,15 @@ export const Container = styled.div`
   height: 70px;
   font-size: 27px;
   padding: 10px;
-  background-color: wheat;
+  background-color: ${(props) => props.theme.colors.cardBackground};
   border-radius: 10px;
   display: flex;
   flex-direction: column;
   flex-shrink: 0;
   overflow-y: auto;
   margin-bottom: 10px;
+  box-shadow: ${(props) => props.theme.shadow.default};
+  color:${(props) => props.theme.colors.text.primary}
   &::-webkit-scrollbar {
     display: none;
   }

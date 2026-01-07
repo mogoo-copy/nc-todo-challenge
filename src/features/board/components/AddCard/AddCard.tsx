@@ -54,6 +54,7 @@ function AddCard() {
         <AddCardFormInput
           {...register("toDo", { required: "To do is required" })}
           placeholder="Add a new to do..."
+          autoComplete="off"
         />
         {errors.toDo && <ErrorMessage>{errors.toDo.message}</ErrorMessage>}
       </AddCardForm>

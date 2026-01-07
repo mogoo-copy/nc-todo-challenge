@@ -24,4 +24,8 @@ export const WrapperCards = styled.div`
   width: 100%;
   background-color: cornflowerblue;
   padding: 5px;
+  overflow-y: auto;
+  &::-webkit-scrollbar {
+    display: none;
+  }
 `;
